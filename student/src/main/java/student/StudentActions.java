@@ -8,38 +8,38 @@ import java.sql.SQLException;
 
 public class StudentActions {
   public static void getAllStudents() throws SQLException {
-    Connection conn = PostgreSQLJDBCConnection.getConnection();
+    try (Connection conn = PostgreSQLJDBCConnection.getConnection()) {
+      Statement statment = conn.createStatement();
+      ResultSet result = statment.executeQuery("SELECT * FROM students");
 
-    Statement statment = conn.createStatement();
-    ResultSet result = statment.executeQuery("SELECT * FROM students");
-
-    while (result.next()) {
-      System.out.println(
-          result.getString("first_name") + ", " +
-              result.getString("last_name") + ", " +
-              result.getString("email") + ", " +
-              result.getString("student_id") + ", " +
-              result.getString("enrollment_date"));
+      while (result.next()) {
+        System.out.println(
+            result.getString("first_name") + ", " +
+                result.getString("last_name") + ", " +
+                result.getString("email") + ", " +
+                result.getString("student_id") + ", " +
+                result.getString("enrollment_date"));
+      }
     }
   }
 
   public static void addStudent(String first_name, String last_name, String email, String enrollment_date)
       throws SQLException {
     // use try for chekcing for errors
+    String insertSQLString = "INSERT INTO students (first_name, last_name, email, enrollment_date)" +
+        "VALUES (?, ?, ?, ?)";
     try (Connection conn = PostgreSQLJDBCConnection.getConnection()) {
       // string with prepare statemetn for later with ? to prevent sql injection +
       // efficiency
-      String insertSQLString = "INSERT INTO students (first_name, last_name, email, enrollment_date)" +
-          "VALUES (?, ?, ?, ?)";
 
-      PreparedStatement statement = conn.createStatement();
+      PreparedStatement statement = conn.prepareStatement(insertSQLString);
       // set the values in ? ? ? ?
       statement.setString(1, first_name);
       statement.setString(2, last_name);
       statement.setString(3, email);
       statement.setDate(4, Date.valueOf(enrollment_date));
       // find the rows that we inserted into
-      int rowsInserted = statement.executeUpdate(insertSQLString);
+      int rowsInserted = statement.executeUpdate();
 
       if (rowsInserted > 0) {
         System.out.println("Successfully inserted");
@@ -58,7 +58,7 @@ public class StudentActions {
       PreparedStatement sqlStatement = conn.prepareStatement(sqlStringUpdate);
       // set the question marks to the given vars
       sqlStatement.setString(1, new_email);
-      sqlStatement.setString(2, student_id);
+      sqlStatement.setInt(2, student_id);
 
       int rowsUpdated = sqlStatement.executeUpdate();
 
@@ -66,7 +66,7 @@ public class StudentActions {
       if (rowsUpdated > 0) {
         System.out.println("Student email updated");
       } else {
-        System.out.println("Failure");
+        System.out.println("No student with that ID");
       }
     }
   }
