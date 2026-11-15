@@ -9,11 +9,15 @@ import java.sql.Date;
 
 public class StudentActions {
   public static void getAllStudents() throws SQLException {
+    // try for connection checking for any errors
     try (Connection conn = PostgreSQLJDBCConnection.getConnection()) {
-      Statement statment = conn.createStatement();
-      ResultSet result = statment.executeQuery("SELECT * FROM students");
-
+      // create statement using createStatement
+      Statement statement = conn.createStatement();
+      // Add string to statement and execute saving result in a ResultSet
+      ResultSet result = statement.executeQuery("SELECT * FROM students");
+      // loop through the result set/output of query
       while (result.next()) {
+        // Print everything to terminal using getStrings with the correct column names
         System.out.println(
             result.getString("first_name") + ", " +
                 result.getString("last_name") + ", " +
