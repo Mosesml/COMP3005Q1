@@ -25,22 +25,49 @@ public class StudentActions {
 
   public static void addStudent(String first_name, String last_name, String email, String enrollment_date)
       throws SQLException {
-    Connection conn = PostgreSQLJDBCConnection.getConnection();
+    // use try for chekcing for errors
+    try (Connection conn = PostgreSQLJDBCConnection.getConnection()) {
+      // string with prepare statemetn for later with ? to prevent sql injection +
+      // efficiency
+      String insertSQLString = "INSERT INTO students (first_name, last_name, email, enrollment_date)" +
+          "VALUES (?, ?, ?, ?)";
 
-    String insertSQLString = "INSERT INTO students (first_name, last_name, email, enrollment_date)" +
-        "VALUES (?, ?, ?, ?)";
+      PreparedStatement statement = conn.createStatement();
+      // set the values in ? ? ? ?
+      statement.setString(1, first_name);
+      statement.setString(2, last_name);
+      statement.setString(3, email);
+      statement.setDate(4, Date.valueOf(enrollment_date));
+      // find the rows that we inserted into
+      int rowsInserted = statement.executeUpdate(insertSQLString);
 
-    PreparedStatement statement = conn.createStatement();
+      if (rowsInserted > 0) {
+        System.out.println("Successfully inserted");
+      } else {
+        System.out.println("Failed to insert");
+      }
+    }
 
-    statement.setString(1, first_name);
-    statement.setString(2, last_name);
-    statement.setString(3, email);
-    statement.setDate(4, Date.valueOf(enrollment_date));
-
-    int rowsInserted = statement.executeUpdate(insertSQLString);
   }
 
   public static void updateStudentEmail(student_id, new_email) throws SQLException {
+    String sqlStringUpdate = "UPDATE students SET email = ? WHERE student_id = ?";
+    // use try for sqlexception error handling for connection
+    try (Connection conn = PostgreSQLJDBCConnection.getConnection()) {
+      // statement with prepare statement iwth the string we just made
+      PreparedStatement sqlStatement = conn.prepareStatement(sqlStringUpdate);
+      // set the question marks to the given vars
+      sqlStatement.setString(1, new_email);
+      sqlStatement.setString(2, student_id);
 
+      int rowsUpdated = sqlStatement.executeUpdate();
+
+      // Error handling: if we dont have a single row updated we failed
+      if (rowsUpdated > 0) {
+        System.out.println("Student email updated");
+      } else {
+        System.out.println("Failure");
+      }
+    }
   }
 }
