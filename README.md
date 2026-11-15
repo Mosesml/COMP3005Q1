@@ -7,9 +7,20 @@ Function Explanations:
 getAllStudents()
 - The R part of CRUD, using a SQL query after the connection to the postgres db to read all students and their attributes.
 - No parameters, and we aren't returning anything, just printing all students we retrieve.
+- if we get nothign in our result set then we inform the user that something went wrong w our query.
 
 addStudent(first_name, last_name, email, enrollment_date)
 - The C part of CRUD, we are using a sql INSERT INTO to add a new user with the given parameters to our db.
 - The parameters are all regular strings that we pass into the table as our user.
+- if now rows are updated or our result set has nothing in it we inform the user that something may have failed.
 
+updateStudentEmail(student_id, new_email)
+- The U part of CRUD, using a sql UPDATE and then filtering to the specific student using a WHERE clause
+- once we find the student, after error checking we update the studetn with the new email.
+- params are just the student_id and new email as int and string, respectively.
+- if no rows are updated from our result we know something went wrong and inform the user.
 
+deleteStudent(student_id)
+- The D part of CRUD, using a sql DELETE, again, filtering to the specific student and running it
+- If no row is deleted, as part of our error checking, we inform the user.
+- param is just an int as a student id that we use for finding the user.
