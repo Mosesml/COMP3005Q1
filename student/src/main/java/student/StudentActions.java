@@ -5,6 +5,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.Statement;
 import java.sql.SQLException;
+import java.sql.Date;
 
 public class StudentActions {
   public static void getAllStudents() throws SQLException {
@@ -50,7 +51,8 @@ public class StudentActions {
 
   }
 
-  public static void updateStudentEmail(student_id, new_email) throws SQLException {
+  public static void updateStudentEmail(int student_id, String new_email) throws SQLException {
+    // sql where clause to only update the given id
     String sqlStringUpdate = "UPDATE students SET email = ? WHERE student_id = ?";
     // use try for sqlexception error handling for connection
     try (Connection conn = PostgreSQLJDBCConnection.getConnection()) {
@@ -65,6 +67,27 @@ public class StudentActions {
       // Error handling: if we dont have a single row updated we failed
       if (rowsUpdated > 0) {
         System.out.println("Student email updated");
+      } else {
+        System.out.println("No student with that ID");
+      }
+    }
+  }
+
+  public static void deleteStudent(int student_id) throws SQLException {
+    // sql where clause for deleting
+    String sqlStringDelete = "DELETE FROM students WHERE student_id = ?";
+    // use try for sqlexception error handling for connection
+    try (Connection conn = PostgreSQLJDBCConnection.getConnection()) {
+      // statement with prepare statement with the string we just created
+      PreparedStatement sqlStatement = conn.prepareStatement(sqlStringDelete);
+      // set the student to the given id
+      sqlStatement.setInt(1, student_id);
+
+      int rowsDeleted = sqlStatement.executeUpdate();
+
+      // Error handling: if we dont have a single row deleted we failed
+      if (rowsDeleted > 0) {
+        System.out.println("Student DELETED!");
       } else {
         System.out.println("No student with that ID");
       }
