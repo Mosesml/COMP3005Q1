@@ -25,12 +25,11 @@ public class App {
             System.out.println("\nStudents after deleting:\n");
             StudentActions.getAllStudents();
 
-
         } catch (SQLException e) {
             System.out.println("DB operation failed");
         } catch (IllegalArgumentException e) {
-            System.out.println("Failed input")
+            System.out.println("Failed input");
         }
-        
+
     }
 }
