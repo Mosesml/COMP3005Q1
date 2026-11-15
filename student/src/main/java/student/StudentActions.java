@@ -14,7 +14,12 @@ public class StudentActions {
     ResultSet result = statment.executeQuery("SELECT * FROM students");
 
     while (result.next()) {
-      System.out.println(result.getString("first_name"));
+      System.out.println(
+          result.getString("first_name") + ", " +
+              result.getString("last_name") + ", " +
+              result.getString("email") + ", " +
+              result.getString("student_id") + ", " +
+              result.getString("enrollment_date"));
     }
   }
 }
