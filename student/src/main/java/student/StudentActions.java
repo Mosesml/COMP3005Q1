@@ -21,5 +21,15 @@ public class StudentActions {
               result.getString("student_id") + ", " +
               result.getString("enrollment_date"));
     }
+
+    public static void addStudent(first_name, last_name, email, enrollment_date) throws SQLException {
+      Connection conn = PostgreSQLJDBCConnection.getConnection();
+
+      Statement statement = conn.createStatement();
+
+      String insertSQLString = "INSERT INTO students (first_name, last_name, email, enrollment_date) VALUES (" + first_name + ", " + last_name + ", " + email + ", " + enrollment_date + ")";
+
+      int rowsInserted = statement.executeUpdate(insertSQLString);
+    }
   }
 }
