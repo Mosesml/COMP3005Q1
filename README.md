@@ -2,6 +2,15 @@ Student: Moses Liang 101370506
 
 Instructions:
 
+1. Ensure the database is setup with the proper schema from specs
+2. connect the postgresSQL port and configure the connection in PostgreSQLJDBCConnection.java
+3. Run these in terminal:
+<!-- go into correct directory and compile/execture code in the same command! -->
+cd COMP3005Q1/student
+mvn compile exec:java
+
+YOUTUBE VIDEO: https://youtu.be/eBOyStidYCc?si=Jc36hphpHPR7EcGE
+
 Function Explanations:
 
 getAllStudents()
