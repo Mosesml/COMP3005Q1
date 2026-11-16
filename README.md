@@ -13,6 +13,10 @@ YOUTUBE VIDEO: https://youtu.be/eBOyStidYCc?si=Jc36hphpHPR7EcGE
 
 **Function Explanations:**
 
+**All of these are methods as a part of src/main/StudentActions.java**
+- App.java is where main is, where we execute these methods
+- PostgreSQLJDBCConnection.java is where the function to connect to postgres is done
+
 **getAllStudents()**
 - The R part of CRUD, using a SQL query after the connection to the postgres db to read all students and their attributes.
 - No parameters, and we aren't returning anything, just printing all students we retrieve.
