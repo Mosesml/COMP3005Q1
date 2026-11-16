@@ -5,7 +5,7 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 
 public class PostgreSQLJDBCConnection {
-  public static Connection getConnection() {
+  public static Connection getConnection() throws SQLException {
     // JDBC & Database credentials
     String url = "jdbc:postgresql://localhost:5433/students";
     String user = "postgres";
